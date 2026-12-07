@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Todo</title>
+  </head>
+  <body>
+    <header>
+      <strong>Todo</strong>
+      {% if session.get("user") %}
+        <span>Signed in as {{ session["user"] }}</span>
+      {% endif %}
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+  </body>
+</html>
