@@ -33,5 +33,14 @@ def index():
     return render_template("index.html", todos=TODOS.get(user, []))
 
 
+@app.route("/clear", methods=["POST"])
+def clear():
+    user = session.get("user")
+    if not user:
+        return redirect(url_for("login"))
+    TODOS[user] = []
+    return redirect(url_for("index"))
+
+
 if __name__ == "__main__":
     app.run(debug=True)
