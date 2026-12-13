@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
   <h1>My todos</h1>
+  <p>
+    {% if not todos %}
+      No todos yet
+    {% elif todos|length == 1 %}
+      1 todo
+    {% else %}
+      {{ todos|length }} todos
+    {% endif %}
+  </p>
   <form method="post">
     <input name="item" placeholder="New todo" />
     <button type="submit">Add</button>
