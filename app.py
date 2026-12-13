@@ -33,5 +33,16 @@ def index():
     return render_template("index.html", todos=TODOS.get(user, []))
 
 
+@app.route("/delete/<int:index>", methods=["POST"])
+def delete(index):
+    user = session.get("user")
+    if not user:
+        return redirect(url_for("login"))
+    user_todos = TODOS.get(user, [])
+    if 0 <= index < len(user_todos):
+        user_todos.pop(index)
+    return redirect(url_for("index"))
+
+
 if __name__ == "__main__":
     app.run(debug=True)

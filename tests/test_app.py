@@ -25,3 +25,16 @@ def test_login_and_add_todo():
 def test_wrong_password_is_rejected():
     response = client().post("/login", data={"username": "demo", "password": "x"})
     assert b"Wrong username or password" in response.data
+
+
+def test_delete_todo():
+    c = client()
+    login(c)
+    c.post("/", data={"item": "Item to delete"})
+    c.post("/", data={"item": "Item to keep"})
+    assert b"Item to delete" in c.get("/").data
+    assert b"Item to keep" in c.get("/").data
+    c.post("/delete/0")
+    response = c.get("/")
+    assert b"Item to delete" not in response.data
+    assert b"Item to keep" in response.data
