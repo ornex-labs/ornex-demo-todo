@@ -10,4 +10,16 @@ pytest
 flask --app app run
 ```
 
+## Running Tests
+
+To run the project's test suite:
+
+```bash
+# Install required dependencies
+pip install -r requirements.txt
+
+# Execute all tests using pytest
+pytest
+```
+
 Demo login: `demo` / `demo123`.
