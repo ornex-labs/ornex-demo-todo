@@ -5,7 +5,7 @@ from flask import Flask, redirect, render_template, request, session, url_for
 app = Flask(__name__)
 app.secret_key = "demo-only-not-secret"
 
-USERS = {"demo": "demo123"}
+USERS = {"demo": "demo123", "user_a": "demo123", "user_b": "demo123"}
 TODOS: dict[str, list[str]] = {}
 
 
@@ -31,6 +31,16 @@ def index():
         if item:
             TODOS.setdefault(user, []).append(item)
     return render_template("index.html", todos=TODOS.get(user, []))
+
+
+@app.route("/clear", methods=["POST"])
+def clear():
+    user = session.get("user")
+    if not user:
+        return redirect(url_for("login"))
+    if user in TODOS:
+        TODOS[user] = []
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":
