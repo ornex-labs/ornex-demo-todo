@@ -1,6 +1,6 @@
 """A small todo app used as the demo repository for Ornex."""
 
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, abort, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
 app.secret_key = "demo-only-not-secret"
@@ -31,6 +31,21 @@ def index():
         if item:
             TODOS.setdefault(user, []).append(item)
     return render_template("index.html", todos=TODOS.get(user, []))
+
+
+@app.route("/edit/<int:index>", methods=["POST"])
+def edit(index):
+    user = session.get("user")
+    if not user:
+        return redirect(url_for("login"))
+    user_todos = TODOS.get(user, [])
+    if index < 0 or index >= len(user_todos):
+        abort(404)
+    new_item = request.form.get("item", "").strip()
+    if not new_item:
+        return "", 400
+    user_todos[index] = new_item
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":
