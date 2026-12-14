@@ -11,3 +11,11 @@ flask --app app run
 ```
 
 Demo login: `demo` / `demo123`.
+
+## Running Tests
+
+To run the test suite, ensure dependencies are installed and execute `pytest` in your terminal:
+
+```bash
+pytest
+```
